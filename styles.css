@@ -1,15 +1,15 @@
 :root{--fundo:#1a0420;--ouro:#d4a63a;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
 body{background:var(--fundo);color:var(--ouro);font-family:"Marcellus SC",Georgia,serif;text-align:center}
-#capa{height:100%;position:relative;overflow:hidden}
+#capa{height:100vh;height:100dvh;position:relative;overflow:hidden}
 .fundo,.foto{position:absolute;inset:0;background:url(assets/9e169832ee72.jpg) center/cover}
 .fundo{filter:blur(18px) brightness(.55);transform:scale(1.1)}
-@media (max-aspect-ratio:4/3){.foto{background-size:contain;background-repeat:no-repeat}}
+@media (max-aspect-ratio:4/3){.foto{background-size:cover;background-position:center 42%;background-repeat:no-repeat}}
 .brilho{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(circle at 50% 62%,#ffe2a0,#8b2fc9 25%,transparent 60%)}
 .on .foto{animation:zoom 4s ease-in forwards}.on .brilho{animation:luz 4s ease-in forwards}
 @keyframes zoom{to{transform:scale(1.15);filter:brightness(1.35) saturate(1.3)}}
 @keyframes luz{25%{opacity:.35}45%{opacity:.15}70%{opacity:.6}85%{opacity:.4}100%{opacity:1}}
-#capa{--w:max(100vw,177.78vh)}@media (max-aspect-ratio:4/3){#capa{--w:100vw}}
+#capa{--w:max(100vw,177.78vh)}@media (max-aspect-ratio:4/3){#capa{--w:100vw}#capa #b{left:43%;top:87%;font-size:clamp(1.8rem,10vw,2.5rem);transform:translate(-50%,-50%) rotate(90deg)}}
 button{position:absolute;left:calc(50% - var(--w)*.16);top:calc(50% + var(--w)*.14);transform:translate(-50%,-50%) rotate(8deg);white-space:nowrap;font:max(14px,calc(var(--w)*.022)) "Marcellus SC",Georgia,serif;color:var(--ouro);background:rgba(26,4,32,.85);border:1px solid var(--ouro);padding:.35em 1.4em;cursor:pointer}
 button:hover,button:focus-visible{background:var(--ouro);color:var(--fundo)}
 .acv{display:none;min-height:100%;text-align:left;background:#0d090f;color:#e6dccd;font:1.05rem/1.7 Spectral,Georgia,serif}
