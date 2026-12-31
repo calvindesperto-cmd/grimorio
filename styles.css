@@ -1,0 +1,45 @@
+:root{--fundo:#1a0420;--ouro:#d4a63a;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--fundo);color:var(--ouro);font-family:"Marcellus SC",Georgia,serif;text-align:center}
+#capa{height:100%;position:relative;overflow:hidden}
+.fundo,.foto{position:absolute;inset:0;background:url(assets/9e169832ee72.jpg) center/cover}
+.fundo{filter:blur(18px) brightness(.55);transform:scale(1.1)}
+@media (max-aspect-ratio:4/3){.foto{background-size:contain;background-repeat:no-repeat}}
+.brilho{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(circle at 50% 62%,#ffe2a0,#8b2fc9 25%,transparent 60%)}
+.on .foto{animation:zoom 4s ease-in forwards}.on .brilho{animation:luz 4s ease-in forwards}
+@keyframes zoom{to{transform:scale(1.15);filter:brightness(1.35) saturate(1.3)}}
+@keyframes luz{25%{opacity:.35}45%{opacity:.15}70%{opacity:.6}85%{opacity:.4}100%{opacity:1}}
+#capa{--w:max(100vw,177.78vh)}@media (max-aspect-ratio:4/3){#capa{--w:100vw}}
+button{position:absolute;left:calc(50% - var(--w)*.16);top:calc(50% + var(--w)*.14);transform:translate(-50%,-50%) rotate(8deg);white-space:nowrap;font:max(14px,calc(var(--w)*.022)) "Marcellus SC",Georgia,serif;color:var(--ouro);background:rgba(26,4,32,.85);border:1px solid var(--ouro);padding:.35em 1.4em;cursor:pointer}
+button:hover,button:focus-visible{background:var(--ouro);color:var(--fundo)}
+.acv{display:none;min-height:100%;text-align:left;background:#0d090f;color:#e6dccd;font:1.05rem/1.7 Spectral,Georgia,serif}
+.acv h2,.acv h3{font-family:"Grenze Gotisch",Georgia,serif;line-height:1.05}a{color:inherit}
+.topo{background:radial-gradient(ellipse at 70% 0,#2a3178,transparent 70%)}.wrap{max-width:1150px;margin:auto;padding:1.5rem 1.25rem}
+.acv h2{font-size:clamp(2.6rem,8vw,5.5rem);margin:2rem 0 .5rem}.lead{font-style:italic;font-size:1.3rem;color:#a89aa6}
+.sub{font-size:1.9rem}.trad{columns:2 200px}.ano{font-size:2rem}
+.estante{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.5rem 1rem}
+.cv,.capa{display:block;width:100%;aspect-ratio:2/3;object-fit:contain;margin-bottom:.5rem}
+.capa{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:.8rem;background:radial-gradient(circle at 50% 30%,var(--c),#120c18)}.capa strong{font-size:3.5rem;opacity:.5}
+.estante p{font-size:.82rem;line-height:1.4;color:#a89aa6;margin:0}.estante .pt{font-size:1rem;color:#e6dccd}
+.acv{background:radial-gradient(ellipse 70% 450px at 70% 0,#2a3178,transparent) no-repeat #0d090f}
+.acv h2{font-size:clamp(2rem,5vw,3.6rem)}.intro p{max-width:65ch}
+#b,#b:hover,#b:focus-visible{background:none;border:0;padding:.2em .3em;transform:translate(-50%,-50%) rotate(16deg);text-transform:uppercase;font-size:max(15px,calc(var(--w)*.025));opacity:.92}
+#b span{background:linear-gradient(175deg,#f6dc94,#b8862c 45%,#e8c56a 65%,#8a621d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #000)}
+#b:hover{filter:brightness(1.35) drop-shadow(0 0 10px #ffc857)}#b:focus-visible{outline:2px solid #e8c56a;outline-offset:6px}
+#edicoes,.x{display:none;min-height:100%;padding:2rem 1.25rem;background:#0d090f;color:#d4a63a}
+#edicoes h2,.acv h2.x{font:400 clamp(2rem,5vw,3rem) "Marcellus SC",Georgia,serif}
+.contadores{display:flex;justify-content:center;gap:clamp(2rem,8vw,6rem);margin:1.25rem auto 2.5rem}
+.contador{display:grid;gap:.25rem;margin:0}
+.contador strong{font:800 clamp(2.5rem,7vw,4rem)/1 "Grenze Gotisch",Georgia,serif;color:#e8c56a}
+.contador span{font-size:clamp(.8rem,2vw,1rem);letter-spacing:.08em;text-transform:uppercase;color:#e6dccd}
+.eds{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;max-width:1100px;margin:auto}
+@media (max-width:700px){.eds{grid-template-columns:repeat(2,1fr)}}
+.ed{text-decoration:none;font-size:1.15rem}.ed img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border:1px solid #a8832f;margin-bottom:.6rem}
+.ed:nth-child(1) img,.ed:nth-child(2) img,.ed:last-child img{aspect-ratio:9/15.9;object-position:center bottom}
+.ed:hover img,.ed:focus-visible img{box-shadow:0 0 18px #d4a63a}
+a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 1rem}a.volta{display:inline-block;border:1px solid #d4a63a;color:#d4a63a;padding:.6em 1.6em;text-decoration:none}
+.skip-link{position:absolute;left:-9999px;top:1rem;z-index:1000;background:#d4a63a;color:#1a0420;padding:.75rem 1rem;text-decoration:none}
+.skip-link:focus{left:1rem}
+.indisponivel{display:flex;flex-direction:column;justify-content:space-between;cursor:default}
+.indisponivel:focus-within{outline:2px solid #d4a63a}
+@media (max-width:700px){.contadores{gap:1.25rem}.contador strong{font-size:2.25rem}.eds{gap:.75rem}}

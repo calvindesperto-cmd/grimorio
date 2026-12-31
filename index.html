@@ -1,64 +1,32 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mago: A Ascensão</title>
+<title>Mago: A Ascensão — Acervo de Livros</title>
+<meta name="description" content="Catálogo de livros e audiobooks de Mago: A Ascensão em português brasileiro.">
+<meta name="theme-color" content="#1a0420">
+<meta property="og:title" content="Grimório — Mago: A Ascensão">
+<meta property="og:description" content="Explore livros e audiobooks de Mago: A Ascensão em português.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://grimorio-opal.vercel.app/">
+<meta property="og:image" content="assets/social-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Grenze+Gotisch:wght@500;800&family=Spectral:ital@0;1&display=swap" rel="stylesheet">
-<style>
-:root{--fundo:#1a0420;--ouro:#d4a63a;color-scheme:dark}
-*{box-sizing:border-box}html,body{margin:0;height:100%}
-body{background:var(--fundo);color:var(--ouro);font-family:"Marcellus SC",Georgia,serif;text-align:center}
-#capa{height:100%;position:relative;overflow:hidden}
-.fundo,.foto{position:absolute;inset:0;background:url(assets/9e169832ee72.jpg) center/cover}
-.fundo{filter:blur(18px) brightness(.55);transform:scale(1.1)}
-@media (max-aspect-ratio:4/3){.foto{background-size:contain;background-repeat:no-repeat}}
-.brilho{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(circle at 50% 62%,#ffe2a0,#8b2fc9 25%,transparent 60%)}
-.on .foto{animation:zoom 4s ease-in forwards}.on .brilho{animation:luz 4s ease-in forwards}
-@keyframes zoom{to{transform:scale(1.15);filter:brightness(1.35) saturate(1.3)}}
-@keyframes luz{25%{opacity:.35}45%{opacity:.15}70%{opacity:.6}85%{opacity:.4}100%{opacity:1}}
-#capa{--w:max(100vw,177.78vh)}@media (max-aspect-ratio:4/3){#capa{--w:100vw}}
-button{position:absolute;left:calc(50% - var(--w)*.16);top:calc(50% + var(--w)*.14);transform:translate(-50%,-50%) rotate(8deg);white-space:nowrap;font:max(14px,calc(var(--w)*.022)) "Marcellus SC",Georgia,serif;color:var(--ouro);background:rgba(26,4,32,.85);border:1px solid var(--ouro);padding:.35em 1.4em;cursor:pointer}
-button:hover,button:focus-visible{background:var(--ouro);color:var(--fundo)}
-.acv{display:none;min-height:100%;text-align:left;background:#0d090f;color:#e6dccd;font:1.05rem/1.7 Spectral,Georgia,serif}
-.acv h2,.acv h3{font-family:"Grenze Gotisch",Georgia,serif;line-height:1.05}a{color:inherit}
-.topo{background:radial-gradient(ellipse at 70% 0,#2a3178,transparent 70%)}.wrap{max-width:1150px;margin:auto;padding:1.5rem 1.25rem}
-.acv h2{font-size:clamp(2.6rem,8vw,5.5rem);margin:2rem 0 .5rem}.lead{font-style:italic;font-size:1.3rem;color:#a89aa6}
-.sub{font-size:1.9rem}.trad{columns:2 200px}.ano{font-size:2rem}
-.estante{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.5rem 1rem}
-.cv,.capa{display:block;width:100%;aspect-ratio:2/3;object-fit:contain;margin-bottom:.5rem}
-.capa{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:.8rem;background:radial-gradient(circle at 50% 30%,var(--c),#120c18)}.capa strong{font-size:3.5rem;opacity:.5}
-.estante p{font-size:.82rem;line-height:1.4;color:#a89aa6;margin:0}.estante .pt{font-size:1rem;color:#e6dccd}
-.acv{background:radial-gradient(ellipse 70% 450px at 70% 0,#2a3178,transparent) no-repeat #0d090f}
-.acv h2{font-size:clamp(2rem,5vw,3.6rem)}.intro p{max-width:65ch}
-#b,#b:hover,#b:focus-visible{background:none;border:0;padding:.2em .3em;transform:translate(-50%,-50%) rotate(16deg);text-transform:uppercase;font-size:max(15px,calc(var(--w)*.025));opacity:.92}
-#b span{background:linear-gradient(175deg,#f6dc94,#b8862c 45%,#e8c56a 65%,#8a621d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #000)}
-#b:hover{filter:brightness(1.35) drop-shadow(0 0 10px #ffc857)}#b:focus-visible{outline:2px solid #e8c56a;outline-offset:6px}
-#edicoes,.x{display:none;min-height:100%;padding:2rem 1.25rem;background:#0d090f;color:#d4a63a}
-#edicoes h2,.acv h2.x{font:400 clamp(2rem,5vw,3rem) "Marcellus SC",Georgia,serif}
-.contadores{display:flex;justify-content:center;gap:clamp(2rem,8vw,6rem);margin:1.25rem auto 2.5rem}
-.contador{display:grid;gap:.25rem;margin:0}
-.contador strong{font:800 clamp(2.5rem,7vw,4rem)/1 "Grenze Gotisch",Georgia,serif;color:#e8c56a}
-.contador span{font-size:clamp(.8rem,2vw,1rem);letter-spacing:.08em;text-transform:uppercase;color:#e6dccd}
-.eds{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;max-width:1100px;margin:auto}
-@media (max-width:700px){.eds{grid-template-columns:repeat(2,1fr)}}
-.ed{text-decoration:none;font-size:1.15rem}.ed img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border:1px solid #a8832f;margin-bottom:.6rem}
-.ed:nth-child(1) img,.ed:nth-child(2) img,.ed:last-child img{aspect-ratio:9/15.9;object-position:center bottom}
-.ed:hover img,.ed:focus-visible img{box-shadow:0 0 18px #d4a63a}
-a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 1rem}a.volta{display:inline-block;border:1px solid #d4a63a;color:#d4a63a;padding:.6em 1.6em;text-decoration:none}
-</style></head><body>
-<main id="capa"><div class="fundo"></div><div class="foto" role="img" aria-label="Jovem lendo o livro Mage: The Ascension"></div><div class="brilho"></div><button id="b"><span>Desperte</span></button></main>
-<section id="edicoes"><h2>Escolha a edição</h2><div class="contadores" aria-label="Resumo do acervo"><p class="contador"><strong>94</strong><span>Livros Publicados</span></p><p class="contador"><strong>56</strong><span>Livros Traduzidos</span></p></div><div class="eds"><a class="ed" href="#ev"><img alt="" src="assets/a3cc624d6de4.jpg" data-anim="assets/8188fce02ba2.webp"><span>Mago: A era Vitoriana Edição de 20° Aniversário</span></a><a class="ed" href="#e20"><img alt="" src="assets/cce2849d5935.jpg" data-anim="assets/da12a8347f1b.webp"><span>Mago: Ascensão Edição de 20° Aniversário</span></a><a class="ed" href="#cruzada"><img alt="" src="assets/ad6eebc1d71c.jpg" data-anim="assets/da07ad09625c.webp"><span>Mago: Cruzada dos Feiticeiros</span></a><a class="ed" href="#trevas"><img alt="" src="assets/b71a3dc4cb76.jpg" data-anim="assets/782d3af4060f.webp"><span>Mago: Idade das trevas</span></a><a class="ed" href="#acervo"><img alt="" src="assets/e2a537e5c38d.jpg" data-anim="assets/969cac0e2a12.webp"><span>3ª Edição (Revisada)</span></a><a class="ed" href="#e2"><img alt="" src="assets/d668a6cb83de.jpg" data-anim="assets/12452285571d.webp"><span>2ª Edição</span></a><a class="ed" href="#e1"><img alt="" src="assets/ea93208c650c.jpg" data-anim="assets/78be2b3c55f7.webp"><span>1ª Edição</span></a><a class="ed" href="#audio"><img alt="" src="assets/dbc507412098.jpg" data-anim="assets/77972cafcff4.webp"><span>Audiobooks</span></a></div>
+<link rel="stylesheet" href="styles.css"><noscript><style>#capa{display:none!important}#edicoes,.acv{display:block!important}.acv{min-height:auto} .skip-link{display:none}</style></noscript></head><body>
+<a class="skip-link" href="#edicoes">Ir para o acervo</a><main id="capa"><div class="fundo"></div><div class="foto" role="img" aria-label="Jovem lendo o livro Mage: The Ascension"></div><div class="brilho"></div><button id="b"><span>Desperte</span></button></main>
+<section id="edicoes" tabindex="-1" aria-labelledby="edicoes-titulo"><h2 id="edicoes-titulo">Escolha a edição</h2><div class="contadores" aria-label="Resumo do acervo"><p class="contador"><strong>94</strong><span>Livros Publicados</span></p><p class="contador"><strong>56</strong><span>Livros Traduzidos</span></p></div><nav class="eds" aria-label="Edições disponíveis"><a class="ed" href="#ev"><img src="assets/a3cc624d6de4.jpg" alt="Mago: A era Vitoriana — Edição de 20º Aniversário"><span>Mago: A era Vitoriana Edição de 20° Aniversário</span></a><a class="ed" href="#e20"><img src="assets/cce2849d5935.jpg" alt="Mago: A Ascensão — Edição de 20º Aniversário"><span>Mago: Ascensão Edição de 20° Aniversário</span></a><a class="ed" href="#cruzada"><img src="assets/ad6eebc1d71c.jpg" alt="Mago: Cruzada dos Feiticeiros"><span>Mago: Cruzada dos Feiticeiros</span></a><a class="ed" href="#trevas"><img src="assets/b71a3dc4cb76.jpg" alt="Mago: Idade das Trevas"><span>Mago: Idade das trevas</span></a><a class="ed" href="#acervo"><img src="assets/e2a537e5c38d.jpg" alt="Mago: A Ascensão — 3ª Edição Revisada"><span>3ª Edição (Revisada)</span></a><a class="ed" href="#e2"><img src="assets/d668a6cb83de.jpg" alt="Mago: A Ascensão — 2ª Edição"><span>2ª Edição</span></a><a class="ed" href="#e1"><img src="assets/ea93208c650c.jpg" alt="Mago: A Ascensão — 1ª Edição"><span>1ª Edição</span></a><a class="ed" href="#audio"><img src="assets/dbc507412098.jpg" alt="Audiobooks de Mago: A Ascensão"><span>Audiobooks</span></a></nav>
 <p class="rodape"><a class="volta" href="#capa">Voltar à abertura</a></p>
-</section><section id="e20" class="acv"><div class="wrap intro"><h2>Mago: A Ascensão — Edição de 20º Aniversário</h2><p>A Edição de 20º Aniversário de Mago: A Ascensão foi lançada pela Onyx Path em 2015, precedida por um guia de início rápido em 2014, e reúne em um só jogo o material das edições anteriores.</p><p>A relação abaixo apresenta os 16 títulos, organizados do mais recente ao mais antigo, com os títulos em português brasileiro.</p></div><div class="wrap"><h3 class="ano">Publicações de 2025</h3><ol class="estante">
+</section><section id="e20" class="acv" tabindex="-1" aria-labelledby="e20-titulo"><div class="wrap intro"><h2 id="e20-titulo">Mago: A Ascensão — Edição de 20º Aniversário</h2><p>A Edição de 20º Aniversário de Mago: A Ascensão foi lançada pela Onyx Path em 2015, precedida por um guia de início rápido em 2014, e reúne em um só jogo o material das edições anteriores.</p><p>A relação abaixo apresenta os 16 títulos, organizados do mais recente ao mais antigo, com os títulos em português brasileiro.</p></div><div class="wrap"><h3 class="ano">Publicações de 2025</h3><ol class="estante">
 <li>
 <!-- LIVRO: Esquecidos e Ordens Proibidas -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Esquecidos e Ordens Proibidas</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Faces da Mágika -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Faces da Mágika</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li></ol><h3 class="ano">Publicações de 2023</h3><ol class="estante">
 <li>
 <!-- LIVRO: A Cultura das Tradições -->
@@ -74,21 +42,21 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 </li>
 <li>
 <!-- LIVRO: O Dossiê do Operativo -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">O Dossiê do Operativo</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li></ol><h3 class="ano">Publicações de 2021</h3><ol class="estante">
 <li>
 <!-- LIVRO: Bem-vindo à Rocha: Aventura Introdutória de Tecnocracia Recarregada -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Bem-vindo à Rocha: Aventura Introdutória de Tecnocracia Recarregada</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: O Guia de Mágika do Ricaço Desgraçado -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">O Guia de Mágika do Ricaço Desgraçado</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Tecnocracia Recarregada -->
@@ -98,15 +66,15 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 </li>
 <li>
 <!-- LIVRO: XV: Rouen Está em Chamas? (lançado em francês) -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">XV: Rouen Está em Chamas? (lançado em francês)</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li></ol><h3 class="ano">Publicações de 2020</h3><ol class="estante">
 <li>
 <!-- LIVRO: O Preço a Pagar (lançado em francês) -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">O Preço a Pagar (lançado em francês)</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: O Livro dos Caídos -->
@@ -116,9 +84,9 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 </li></ol><h3 class="ano">Publicações de 2019</h3><ol class="estante">
 <li>
 <!-- LIVRO: Deuses e Monstros -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Deuses e Monstros</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li></ol><h3 class="ano">Publicações de 2017</h3><ol class="estante">
 <li>
 <!-- LIVRO: O Livro dos Segredos -->
@@ -128,9 +96,9 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 </li></ol><h3 class="ano">Publicações de 2015</h3><ol class="estante">
 <li>
 <!-- LIVRO: Como Você Faz Isso? -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Como Você Faz Isso?</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Mago: A Ascensão — Edição de 20º Aniversário -->
@@ -140,17 +108,17 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 </li></ol><h3 class="ano">Publicações de 2014</h3><ol class="estante">
 <li>
 <!-- LIVRO: Mago: A Ascensão — 20º Aniversário: Guia de Início Rápido -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Mago: A Ascensão — 20º Aniversário: Guia de Início Rápido</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li></ol></div>
 <p class="rodape"><a class="volta" href="#edicoes">Voltar às edições</a></p>
-</section><section id="e2" class="acv"><div class="wrap intro"><h2>Mago: A Ascensão — 2ª Edição</h2><p>A segunda edição de Mago: A Ascensão foi lançada pela White Wolf em dezembro de 1995 e recebeu suplementos até 1999.</p><p>A relação abaixo apresenta os 22 títulos, organizados do mais recente ao mais antigo, com os títulos em português brasileiro.</p></div><div class="wrap"><h3 class="ano">Publicações de 1999</h3><ol class="estante">
+</section><section id="e2" class="acv" tabindex="-1" aria-labelledby="e2-titulo"><div class="wrap intro"><h2 id="e2-titulo">Mago: A Ascensão — 2ª Edição</h2><p>A segunda edição de Mago: A Ascensão foi lançada pela White Wolf em dezembro de 1995 e recebeu suplementos até 1999.</p><p>A relação abaixo apresenta os 22 títulos, organizados do mais recente ao mais antigo, com os títulos em português brasileiro.</p></div><div class="wrap"><h3 class="ano">Publicações de 1999</h3><ol class="estante">
 <li>
 <!-- LIVRO: Contos de Mágika: Aventura Sombria -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Contos de Mágika: Aventura Sombria</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Mestres da Arte -->
@@ -172,27 +140,27 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 </li>
 <li>
 <!-- LIVRO: Os Caminhos dos Espíritos -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Os Caminhos dos Espíritos</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li></ol><h3 class="ano">Publicações de 1998</h3><ol class="estante">
 <li>
 <!-- LIVRO: Guia de Sobrevivência dos Órfãos -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Guia de Sobrevivência dos Órfãos</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Teia Digital 2.0 -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Teia Digital 2.0</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li></ol><h3 class="ano">Publicações de 1997</h3><ol class="estante">
 <li>
 <!-- LIVRO: A Caixa de Brinquedos do Tecnomante -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">A Caixa de Brinquedos do Tecnomante</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Tecnocracia: Sindicato -->
@@ -202,9 +170,9 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 </li>
 <li>
 <!-- LIVRO: Livro de Tradição: Ordem de Hermes -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#2a3178"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Livro de Tradição: Ordem de Hermes</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Livro de Tradição: Eutanatos -->
@@ -214,33 +182,33 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 </li>
 <li>
 <!-- LIVRO: O Livro dos Espelhos -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">O Livro dos Espelhos</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Livro de Tradição: Oradores dos Sonhos -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#2a3178"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Livro de Tradição: Oradores dos Sonhos</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li></ol><h3 class="ano">Publicações de 1996</h3><ol class="estante">
 <li>
 <!-- LIVRO: Saber Oculto -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Saber Oculto</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Além das Barreiras: O Livro dos Mundos -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Além das Barreiras: O Livro dos Mundos</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: O Livro dos Ofícios -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">O Livro dos Ofícios</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Horizonte: Fortaleza da Esperança -->
@@ -250,15 +218,15 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 </li>
 <li>
 <!-- LIVRO: Livro de Tradição: Culto do Êxtase -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#2a3178"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Livro de Tradição: Culto do Êxtase</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Livro de Tradição: Coro Celestial -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#2a3178"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Livro de Tradição: Coro Celestial</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Tecnocracia: Engenheiros do Vácuo -->
@@ -268,9 +236,9 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 </li></ol><h3 class="ano">Publicações de 1995</h3><ol class="estante">
 <li>
 <!-- LIVRO: O Preço do Destino -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">O Preço do Destino</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Mago: A Ascensão — 2ª Edição -->
@@ -279,18 +247,18 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 </a>
 </li></ol></div>
 <p class="rodape"><a class="volta" href="#edicoes">Voltar às edições</a></p>
-</section><section id="e1" class="acv"><div class="wrap intro"><h2>Mago: A Ascensão — 1ª Edição</h2><p>A primeira edição de Mago: A Ascensão foi lançada pela White Wolf em agosto de 1993 e recebeu suplementos até 1995.</p><p>A relação abaixo apresenta os 16 títulos, organizados do mais recente ao mais antigo, com os títulos em português brasileiro.</p></div><div class="wrap"><h3 class="ano">Publicações de 1995</h3><ol class="estante">
+</section><section id="e1" class="acv" tabindex="-1" aria-labelledby="e1-titulo"><div class="wrap intro"><h2 id="e1-titulo">Mago: A Ascensão — 1ª Edição</h2><p>A primeira edição de Mago: A Ascensão foi lançada pela White Wolf em agosto de 1993 e recebeu suplementos até 1995.</p><p>A relação abaixo apresenta os 16 títulos, organizados do mais recente ao mais antigo, com os títulos em português brasileiro.</p></div><div class="wrap"><h3 class="ano">Publicações de 1995</h3><ol class="estante">
 <li>
 <!-- LIVRO: Livro de Tradição: Irmandade Akáshica -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#2a3178"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Livro de Tradição: Irmandade Akáshica</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Salões do Arcanum -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Salões do Arcanum</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Tecnocracia: Nova Ordem Mundial -->
@@ -300,27 +268,27 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 </li>
 <li>
 <!-- LIVRO: A Mão Direita da Ascensão -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">A Mão Direita da Ascensão</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li></ol><h3 class="ano">Publicações de 1994</h3><ol class="estante">
 <li>
 <!-- LIVRO: O Livro da Loucura -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">O Livro da Loucura</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Livro de Tradição: Filhos do Éter -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#2a3178"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Livro de Tradição: Filhos do Éter</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Livro de Tradição: Verbena -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#2a3178"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Livro de Tradição: Verbena</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Tecnocracia: Iteração X -->
@@ -330,9 +298,9 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 </li>
 <li>
 <!-- LIVRO: Livro de Tradição: Adeptos da Virtualidade -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#2a3178"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Livro de Tradição: Adeptos da Virtualidade</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: O Livro das Sombras -->
@@ -348,36 +316,36 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 </li>
 <li>
 <!-- LIVRO: Teia Digital -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Teia Digital</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: O Tear do Destino -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">O Tear do Destino</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: O Livro das Capelas -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">O Livro das Capelas</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li></ol><h3 class="ano">Publicações de 1993</h3><ol class="estante">
 <li>
 <!-- LIVRO: O Anjo da Misericórdia -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">O Anjo da Misericórdia</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Mago: A Ascensão — 1ª Edição -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Mago: A Ascensão — 1ª Edição</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li></ol></div>
 <p class="rodape"><a class="volta" href="#edicoes">Voltar às edições</a></p>
-</section><section id="ev" class="acv"><div class="wrap intro"><h2>Mago: A era Vitoriana Edição de 20° Aniversário</h2></div><div class="wrap"><h3 class="ano">Publicações de 2024</h3><ol class="estante"><li>
+</section><section id="ev" class="acv" tabindex="-1" aria-labelledby="ev-titulo"><div class="wrap intro"><h2 id="ev-titulo">Mago: A era Vitoriana Edição de 20° Aniversário</h2></div><div class="wrap"><h3 class="ano">Publicações de 2024</h3><ol class="estante"><li>
 <!-- LIVRO: Contos Bizarros e Personagens Incomuns -->
 <a class="liv" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1HYJVooSk1x-YJpRtRky9IhtsGJIdKk-b/view?usp=drive_link">
 <img class="cv" loading="lazy" alt="Capa de Contos Bizarros e Personagens Incomuns" data-n="m0"><p class="pt">Contos Bizarros e Personagens Incomuns</p><p>Tradução: Tremere/Lady Risauskas</p>
@@ -397,7 +365,7 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 <a class="liv" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1voZY1X5Nn9P1tX5yVfiYvMJI-A5KPj_b/view?usp=drive_link">
 <img class="cv" loading="lazy" alt="Capa de Era Vitoriana" data-n="m3"><p class="pt">Mago Era Vitoriana - Livro Base</p><p>Tradução: Monastério das Sombras</p>
 </a>
-</li></ol></div><p class="rodape"><a class="volta" href="#edicoes">Voltar às edições</a></p></section><section id="audio" class="acv"><div class="wrap intro"><h2>Audiobooks</h2></div><div class="wrap"><ol class="estante"><li>
+</li></ol></div><p class="rodape"><a class="volta" href="#edicoes">Voltar às edições</a></p></section><section id="audio" class="acv" tabindex="-1" aria-labelledby="audio-titulo"><div class="wrap intro"><h2 id="audio-titulo">Audiobooks</h2></div><div class="wrap"><ol class="estante"><li>
 <!-- LIVRO: Engenheiros do Vácuo (Audibook) -->
 <a class="liv" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1_T5rQ_nHSCm9jYwzWr8UTcYfUup585vk">
 <img class="cv" loading="lazy" alt="Capa de Engenheiros do Vácuo (Audibook)" data-n="n1"><p class="pt">Engenheiros do Vácuo (Audibook)</p><p>Tradução: Calvin/Lady Risauskas/Argoseano</p>
@@ -416,17 +384,17 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 <a class="liv" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1I38TfktDGjmGwZigF5BlujFhNnkhHz55">
 <img class="cv" loading="lazy" alt="Capa de Vazios (Audibook)" data-n="t1"><p class="pt">Vazios (Audibook)</p><p>Tradução: Calvin/Lady Risauskas/Argoseano</p>
 </a>
-</li></ol></div><p class="rodape"><a class="volta" href="#edicoes">Voltar às edições</a></p></section><section id="cruzada" class="acv"><div class="wrap intro"><h2>Mago: Cruzada dos Feiticeiros</h2><p>Mago: Cruzada dos Feiticeiros é um jogo histórico ambientado no <a href="https://whitewolf.fandom.com/wiki/World_of_Darkness" target="_blank" rel="noopener">Mundo das Trevas</a>, por volta da época da fundação do <a href="https://whitewolf.fandom.com/wiki/Council_of_Nine_Mystic_Traditions" target="_blank" rel="noopener">Conselho das Nove Tradições Místicas</a> em <a href="https://whitewolf.fandom.com/wiki/1466_(WOD)" target="_blank" rel="noopener">1466 d.C.</a> O Renascimento está em pleno vigor, com as forças da magia, da religião e da ciência competindo no espaço mental da humanidade.</p></div><div class="wrap"><h3 class="ano">Publicações de 1998</h3><ol class="estante"><li>
+</li></ol></div><p class="rodape"><a class="volta" href="#edicoes">Voltar às edições</a></p></section><section id="cruzada" class="acv" tabindex="-1" aria-labelledby="cruzada-titulo"><div class="wrap intro"><h2 id="cruzada-titulo">Mago: Cruzada dos Feiticeiros</h2><p>Mago: Cruzada dos Feiticeiros é um jogo histórico ambientado no <a href="https://whitewolf.fandom.com/wiki/World_of_Darkness" target="_blank" rel="noopener">Mundo das Trevas</a>, por volta da época da fundação do <a href="https://whitewolf.fandom.com/wiki/Council_of_Nine_Mystic_Traditions" target="_blank" rel="noopener">Conselho das Nove Tradições Místicas</a> em <a href="https://whitewolf.fandom.com/wiki/1466_(WOD)" target="_blank" rel="noopener">1466 d.C.</a> O Renascimento está em pleno vigor, com as forças da magia, da religião e da ciência competindo no espaço mental da humanidade.</p></div><div class="wrap"><h3 class="ano">Publicações de 1998</h3><ol class="estante"><li>
 <!-- LIVRO: Mago - Cruzada dos Feiticeiros -->
 <a class="liv" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1b6bMNrZ2oPHXsE19_xQDLKLBfK2ys9AQ/view?usp=sharing">
 <img class="cv" loading="lazy" alt="Capa de Mago - Cruzada dos Feiticeiros" data-n="t3"><p class="pt">Mago - Cruzada dos Feiticeiros</p><p>Tradução: Devir</p>
 </a>
-</li></ol></div><p class="rodape"><a class="volta" href="#edicoes">Voltar às edições</a></p></section><section id="trevas" class="acv"><div class="wrap intro"><h2>Mago: Idade das trevas</h2><p>Mago: Idades das Trevas faz parte da série <a href="https://whitewolf.fandom.com/wiki/Dark_Ages" target="_blank" rel="noopener">Dark Ages</a>, ambientada na <a href="https://whitewolf.fandom.com/wiki/Dark_Medieval" target="_blank" rel="noopener">Idade Média Sombria</a> do <a href="https://whitewolf.fandom.com/wiki/World_of_Darkness" target="_blank" rel="noopener">Mundo das Trevas</a>.</p><p>A história se passa na Europa em <a href="https://whitewolf.fandom.com/wiki/1230_(WOD)" target="_blank" rel="noopener">1230 d.C.</a> Ela serve como uma espécie de sequência de <a href="https://whitewolf.fandom.com/wiki/Ars_Magica" target="_blank" rel="noopener">Ars Magica</a> e como uma prequela de <a href="https://whitewolf.fandom.com/wiki/Mage:_The_Sorcerers_Crusade" target="_blank" rel="noopener">Mage: The Sorcerers Crusade</a> e <a href="https://whitewolf.fandom.com/wiki/Mage:_The_Ascension" target="_blank" rel="noopener">Mage: The Ascension</a>.</p><p>A magia é livre de <a href="https://whitewolf.fandom.com/wiki/Paradox" target="_blank" rel="noopener">paradoxos</a>, mas falhar ao conjurar um feitiço corretamente pode resultar em uma <a href="https://whitewolf.fandom.com/wiki/Backlash" target="_blank" rel="noopener">reação adversa</a> semelhante. As <a href="https://whitewolf.fandom.com/wiki/Sphere" target="_blank" rel="noopener">Esferas</a> ainda estão no futuro; cada Irmandade baseia sua magia em um número limitado de <a href="https://whitewolf.fandom.com/wiki/Pillar_(DAM)" target="_blank" rel="noopener">Pilares</a> específicos da sua Irmandade.</p></div><div class="wrap"><h3 class="ano">Publicações de 2002</h3><ol class="estante"><li>
+</li></ol></div><p class="rodape"><a class="volta" href="#edicoes">Voltar às edições</a></p></section><section id="trevas" class="acv" tabindex="-1" aria-labelledby="trevas-titulo"><div class="wrap intro"><h2 id="trevas-titulo">Mago: Idade das trevas</h2><p>Mago: Idades das Trevas faz parte da série <a href="https://whitewolf.fandom.com/wiki/Dark_Ages" target="_blank" rel="noopener">Dark Ages</a>, ambientada na <a href="https://whitewolf.fandom.com/wiki/Dark_Medieval" target="_blank" rel="noopener">Idade Média Sombria</a> do <a href="https://whitewolf.fandom.com/wiki/World_of_Darkness" target="_blank" rel="noopener">Mundo das Trevas</a>.</p><p>A história se passa na Europa em <a href="https://whitewolf.fandom.com/wiki/1230_(WOD)" target="_blank" rel="noopener">1230 d.C.</a> Ela serve como uma espécie de sequência de <a href="https://whitewolf.fandom.com/wiki/Ars_Magica" target="_blank" rel="noopener">Ars Magica</a> e como uma prequela de <a href="https://whitewolf.fandom.com/wiki/Mage:_The_Sorcerers_Crusade" target="_blank" rel="noopener">Mage: The Sorcerers Crusade</a> e <a href="https://whitewolf.fandom.com/wiki/Mage:_The_Ascension" target="_blank" rel="noopener">Mage: The Ascension</a>.</p><p>A magia é livre de <a href="https://whitewolf.fandom.com/wiki/Paradox" target="_blank" rel="noopener">paradoxos</a>, mas falhar ao conjurar um feitiço corretamente pode resultar em uma <a href="https://whitewolf.fandom.com/wiki/Backlash" target="_blank" rel="noopener">reação adversa</a> semelhante. As <a href="https://whitewolf.fandom.com/wiki/Sphere" target="_blank" rel="noopener">Esferas</a> ainda estão no futuro; cada Irmandade baseia sua magia em um número limitado de <a href="https://whitewolf.fandom.com/wiki/Pillar_(DAM)" target="_blank" rel="noopener">Pilares</a> específicos da sua Irmandade.</p></div><div class="wrap"><h3 class="ano">Publicações de 2002</h3><ol class="estante"><li>
 <!-- LIVRO: Mago - Idade das Trevas -->
 <a class="liv" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1qUkbEPU6t4EJX6UF_LsVdTvl-cJe1HUt/view?usp=sharing">
 <img class="cv" loading="lazy" alt="Capa de Mago - Idade das Trevas" data-n="t2"><p class="pt">Mago - Idade das Trevas</p><p>Tradução: Rogue Council 2.0</p>
 </a>
-</li></ol></div><p class="rodape"><a class="volta" href="#edicoes">Voltar às edições</a></p></section><section id="acervo" class="acv"><div class="wrap intro"><h2>Mago: A Ascensão — 3ª Edição (Revisada)</h2><p>A terceira edição de Mago: A Ascensão, originalmente denominada Mage: The Ascension Revised Edition, foi lançada pela White Wolf em março de 2000. Sua linha editorial original encerrou-se em 2004, sendo retomada pela Onyx Path em 2012 e 2013, principalmente para completar os livros das Convenções Tecnocráticas.</p><p>A relação abaixo apresenta os 34 títulos principais, organizados por ano de publicação, com os títulos em português brasileiro.</p></div><div class="wrap"><h3 class="ano">Publicações de 2013</h3><ol class="estante">
+</li></ol></div><p class="rodape"><a class="volta" href="#edicoes">Voltar às edições</a></p></section><section id="acervo" class="acv" tabindex="-1" aria-labelledby="acervo-titulo"><div class="wrap intro"><h2 id="acervo-titulo">Mago: A Ascensão — 3ª Edição (Revisada)</h2><p>A terceira edição de Mago: A Ascensão, originalmente denominada Mage: The Ascension Revised Edition, foi lançada pela White Wolf em março de 2000. Sua linha editorial original encerrou-se em 2004, sendo retomada pela Onyx Path em 2012 e 2013, principalmente para completar os livros das Convenções Tecnocráticas.</p><p>A relação abaixo apresenta os 34 títulos principais, organizados por ano de publicação, com os títulos em português brasileiro.</p></div><div class="wrap"><h3 class="ano">Publicações de 2013</h3><ol class="estante">
 <li>
 <!-- LIVRO: Livro de Convenção: Progenitores -->
 <a class="liv" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1tPxIQ0Rl5bkS87QNGDs1aG_k-tjPZIOj/view?usp=drive_link">
@@ -435,9 +403,9 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 </li>
 <li>
 <!-- LIVRO: Guia de Conversão de Mago -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#4a1c52"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Guia de Conversão de Mago</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Livro de Convenção: Sindicato -->
@@ -579,9 +547,9 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 </li>
 <li>
 <!-- LIVRO: Livro de Tradição: Culto do Êxtase -->
-<a class="liv" target="_blank" rel="noopener" href="cole o link aqui">
+<article class="liv indisponivel">
 <div class="capa" style="--c:#2a3178"><span></span><b style="font:800 1.7rem/1.2 'Grenze Gotisch',Georgia,serif;text-align:center;color:#d4a63a">Tradução em andamento</b><strong aria-hidden="true" style="font-size:2rem">✶</strong></div><p class="pt">Livro de Tradição: Culto do Êxtase</p><p>Tradução: não informada</p>
-</a>
+</article>
 </li>
 <li>
 <!-- LIVRO: Guia das Tradições -->
@@ -633,25 +601,5 @@ a.liv{display:block;text-decoration:none}.rodape{text-align:center;padding:2rem 
 </li></ol></div>
 <p class="rodape"><a class="volta" href="#edicoes">Voltar às edições</a></p>
 </section>
-<script>
-const IMG={v0:"assets/5242359f7d11.jpg",t2:"assets/95e888321c78.jpg",t3:"assets/a29637ba163d.jpg",t1:"assets/5242359f7d11.jpg",t0:"assets/e155b9349d9e.jpg",r0:"assets/949e9fb96308.jpg",r1:"assets/801c4ab1a779.jpg",r2:"assets/5a70ac7a9c03.jpg",r3:"assets/c2ee7400211b.jpg",r4:"assets/397060250818.jpg",r5:"assets/a678704b3d61.jpg",r6:"assets/a968c97824dc.jpg",r7:"assets/8985bdae9cb8.jpg",q0:"assets/6215f4a87db7.jpg",q1:"assets/0cd1553a430f.jpg",q2:"assets/151986d6226f.jpg",q3:"assets/ad1d0464bfff.jpg",n0:"assets/379026ca489d.jpg",n1:"assets/ee9841cfa2f7.jpg",n2:"assets/42d411db129f.jpg",n3:"assets/135d948c6ce2.jpg",n4:"assets/c5f975ddde85.jpg",m0:"assets/8f4fdd492dad.jpg",m1:"assets/3386dad1771b.jpg",m2:"assets/75af330499b0.jpg",m3:"assets/8ec63bc7f13b.jpg",k0:"assets/b7a59871245e.jpg",k1:"assets/b1fea4428dd5.jpg",k2:"assets/aa93daf02b66.jpg",k3:"assets/c52f2f60e2c1.jpg",k4:"assets/a42a47b92657.jpg",k5:"assets/b7e71eb0dfca.jpg",1:"assets/203e7e904c87.webp",10:"assets/658b44dcaf63.webp",11:"assets/7b89e628c1db.webp",14:"assets/15f4c9612956.webp",15:"assets/ec16c69dbc24.webp",16:"assets/ec460382b525.webp",18:"assets/456a20f4a83d.webp",19:"assets/8a24e63c2ac7.webp",2:"assets/aa6d86fac472.webp",20:"assets/f39a0f7f1031.webp",21:"assets/4ad6dfb81edf.webp",22:"assets/5d309dd436f2.webp",23:"assets/29e502d88667.webp",24:"assets/be524eadbc40.webp",26:"assets/2cacc39b60f7.webp",27:"assets/c5385962c382.webp",28:"assets/807c7be3cd0d.webp",29:"assets/3ad997e13c61.webp",3:"assets/b07bb0c20103.webp",34:"assets/5f09bb7abba4.webp",4:"assets/777346bab19d.webp",5:"assets/0dd63fa27ba3.webp",6:"assets/cf9114a48ee7.webp",7:"assets/99438c664bc1.webp",8:"assets/f9780e3d45d2.webp",9:"assets/d2ea1f117946.webp"};
-document.querySelectorAll('img[data-n]').forEach(i=>i.src=IMG[i.dataset.n]);
-document.querySelectorAll('a.liv').forEach(l=>l.onclick=e=>{if(l.getAttribute('href')==='cole o link aqui')e.preventDefault()});
 
-const b=document.getElementById('b'),capa=document.getElementById('capa'),acervo=document.getElementById('acervo');
-let t;
-const eds=document.getElementById('edicoes'),outros=[...document.querySelectorAll('.acv:not(#acervo)')],cards=[...document.querySelectorAll('.ed')];
-let tocando=false;
-function mostrar(){
-const h=location.hash.slice(1);
-clearTimeout(t);tocando=false;capa.classList.remove('on');b.hidden=false;
-cards.forEach(c=>{const m=c.firstChild;if(m.dataset.parado)m.src=m.dataset.parado});
-capa.style.display=h===''||h==='capa'?'':'none';
-eds.style.display=h==='edicoes'?'block':'none';
-acervo.style.display=h==='acervo'?'block':'none';
-outros.forEach(x=>x.style.display=x.id===h?'block':'none');
-scrollTo(0,0)}
-b.onclick=()=>{b.hidden=true;capa.classList.add('on');t=setTimeout(()=>location.hash='edicoes',4000)};
-cards.forEach(c=>c.onclick=e=>{e.preventDefault();if(tocando)return;tocando=true;const m=c.firstChild;m.dataset.parado=m.dataset.parado||m.src;m.src=m.dataset.anim;t=setTimeout(()=>location.hash=c.hash,3000)});
-addEventListener('hashchange',mostrar);mostrar();
-</script></body></html>
+<script src="script.js" defer></script></body></html>
